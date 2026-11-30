@@ -552,6 +552,11 @@ function inRange(e, mode = 'period') {
   return (!from || e.entry_date >= from) && (!to || e.entry_date <= to);
 }
 
+// True when at least one entry falls inside the selected From..To range
+function hasPeriodActivity() {
+  return state.entries.some(e => inRange(e, 'period'));
+}
+
 // Net debit-minus-credit for one account, across all entries and adjustments
 function netDrCr(accountId, mode = 'period') {
   let net = 0;
@@ -755,6 +760,10 @@ function renderEquity() {
 
 function renderPosition() {
   const box = $('#position-report');
+  if (!hasPeriodActivity()) {
+  box.innerHTML = '<div class="empty">No transactions in this period.</div>';
+  return;
+}
 
   const assets = [];
   const liabilities = [];
@@ -971,7 +980,9 @@ function renderDashboard() {
   /* ---- A. Financial summary cards ---- */
   // Same cash-account rule used in the cash flow statement
   const isCash = a => cfCategory(a) === 'cash';
-  const cash = state.accounts.filter(isCash).reduce((s, a) => s + netDrCr(a.id, 'upto'), 0);
+  const cash = hasPeriodActivity()
+    ? state.accounts.filter(isCash).reduce((s, a) => s + netDrCr(a.id, 'upto'), 0)
+    : 0;
   const { totalRev, totalExp, net } = computeIncome();
 
   const stats = [

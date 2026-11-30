@@ -1,13 +1,9 @@
-/* =====================================================
-   1. CONNECT TO SUPABASE
-   ===================================================== */
+/* ---------- 1. Supabase connection ---------- */
 const SUPABASE_URL = 'https://othezxiodffoywrniyci.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im90aGV6eGlvZGZmb3l3cm5peWNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIxNjI4MjQsImV4cCI6MjEwNzczODgyNH0.Hsjyq3ybHX5DvyhQANeWDMJmgaYJA_Ej4fB5ylsUkiM';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-/* =====================================================
-   2. HELPERS AND ACCOUNTING CONSTANTS
-   ===================================================== */
+/* ---------- 2. Helpers and constants ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
 const state = { accounts: [], entries: [], period: { from: '', to: '' } };
 
@@ -20,7 +16,7 @@ const signedMoney = c => (c < 0 ? '-' : '') + money(Math.abs(c));
 const todayStr = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const isContra = a => NORMAL[a.type] !== a.normal_balance;
 
-// Fixed labels used on the financial statements
+// Headings used on every statement (no business settings yet)
 const COMPANY_LABEL = 'Company';
 const OWNER_LABEL = 'Owner';
 
@@ -51,9 +47,7 @@ const acctName = id => {
   return a ? a.name : '(deleted account)';
 };
 
-/* =====================================================
-   3. LOGIN / LOGOUT
-   ===================================================== */
+/* ---------- 3. Login / logout ---------- */
 const authMsg = (text, info = false) => {
   const el = $('#auth-msg');
   el.textContent = text;
@@ -79,7 +73,7 @@ $('#signup-btn').addEventListener('click', async () => {
   if (!data.session) authMsg('Account created. Check your email to confirm, then log in.', true);
 });
 
-// Show / hide password (only when the lock icon is clicked)
+// Lock icon toggles the password between hidden and visible
 const pwInput = $('#password');
 const pwToggle = $('#toggle-password');
 
@@ -117,9 +111,7 @@ sb.auth.onAuthStateChange((_event, session) => {
   }
 });
 
-/* =====================================================
-   4. TABS / SIDEBAR
-   ===================================================== */
+/* ---------- 4. Tabs and sidebar ---------- */
 function closeSidebar() {
   $('.sidebar').classList.remove('open');
   $('#sidebar-backdrop').classList.remove('show');
@@ -138,9 +130,7 @@ $('#sidebar-toggle').addEventListener('click', () => {
 });
 $('#sidebar-backdrop').addEventListener('click', closeSidebar);
 
-/* =====================================================
-   5. LOAD DATA FROM SUPABASE
-   ===================================================== */
+/* ---------- 5. Loading data ---------- */
 async function loadAll() {
   const [a, e] = await Promise.all([
     sb.from('accounts').select('*'),
@@ -166,9 +156,7 @@ function renderAll() {
   refreshSelects();
 }
 
-/* =====================================================
-   6. CHART OF ACCOUNTS
-   ===================================================== */
+/* ---------- 6. Chart of accounts ---------- */
 function renderAccounts() {
   const body = $('#accounts-body');
   if (!state.accounts.length) {
@@ -249,9 +237,7 @@ $('#accounts-body').addEventListener('click', e => {
   $('#account-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
-/* =====================================================
-   7. JOURNAL ENTRIES AND ADJUSTMENTS
-   ===================================================== */
+/* ---------- 7. Journal entries and adjustments ---------- */
 function fillSelect(sel) {
   const keep = sel.value;
   sel.innerHTML = '<option value="">Select account…</option>' +
@@ -260,7 +246,7 @@ function fillSelect(sel) {
 }
 function refreshSelects() { document.querySelectorAll('.acct-select').forEach(fillSelect); }
 
-const entryForms = {};   // lets the Edit buttons reach each form
+const entryForms = {};   // so the Edit buttons can reach each form
 
 function buildEntryForm(kind) {
   const root = $(kind === 'regular' ? '#journal-form' : '#adjust-form');
@@ -288,7 +274,7 @@ function buildEntryForm(kind) {
     </div>`;
 
   const linesBody = $('.e-lines', root);
-  let editingId = null;   // set while you are editing an existing entry
+  let editingId = null;   // id of the entry being edited, null for a new one
 
   function updateTotals() {
     let dr = 0, cr = 0;
@@ -372,7 +358,7 @@ $('.e-save', root).addEventListener('click', async () => {
     const acct = $('.acct-select', tr).value;
     const dr = toCents($('.dr', tr).value), cr = toCents($('.cr', tr).value);
         if (dr < 0 || cr < 0) return toast('Amounts cannot be negative.', true);
-    if (!acct && !dr && !cr) continue;                       // skip blank rows
+    if (!acct && !dr && !cr) continue;                       // ignore empty rows
     if (!acct) return toast('Every line with an amount needs an account.', true);
     if (!dr && !cr) return toast('Every line needs a debit or credit.', true);
     lines.push({ account_id: acct, debit: dr / 100, credit: cr / 100 });
@@ -381,7 +367,7 @@ $('.e-save', root).addEventListener('click', async () => {
   const { dr, cr } = updateTotals();
   if (dr !== cr) return toast('Debits must equal credits.', true);
 
-    // Warn about an identical entry, then lock the button
+    // Ask before saving a duplicate, then lock the button to stop double clicks
   const sig = ls => ls.map(l => `${l.account_id}|${toCents(l.debit)}|${toCents(l.credit)}`).sort().join(';');
   const mySig = sig(lines);
   const dup = state.entries.some(e =>
@@ -413,7 +399,7 @@ $('.e-save', root).addEventListener('click', async () => {
   loadAll();
 });
 
-  reset();   // start with a date and two blank lines
+  reset();   // new form: today's date and two empty lines
   entryForms[kind] = { load };
 }
 
@@ -469,9 +455,7 @@ function renderEntries(kind) {
   });
 });
 
-/* =====================================================
-   8. TRIAL BALANCE (all entries, no date filter)
-   ===================================================== */
+/* ---------- 8. Trial balance (follows the reporting period) ---------- */
 function computeTrial() {
   const rows = new Map(state.accounts.map(a =>
     [a.id, { acct: a, unadj: 0, adjDr: 0, adjCr: 0 }]));
@@ -540,24 +524,22 @@ function renderTrial() {
     : `<span class="badge bad">Out of balance (adjusted difference: ${money(Math.abs(T.adr - T.acr))})</span>`;
 }
 
-/* =====================================================
-   9. FINANCIAL STATEMENTS (all entries, dates from your entries)
-   ===================================================== */
+/* ---------- 9. Financial statements ---------- */
 
-// mode: 'period' = From..To, 'before' = earlier than From, 'upto' = everything up to To
+// modes: 'period' = From to To, 'before' = anything earlier than From, 'upto' = everything through To
 function inRange(e, mode = 'period') {
   const { from, to } = state.period;
-  if (mode === 'before') return !!from && e.entry_date < from;      // earlier than From
-  if (mode === 'upto')   return !to || e.entry_date <= to;          // everything up to To
+  if (mode === 'before') return !!from && e.entry_date < from;      // before the period
+  if (mode === 'upto')   return !to || e.entry_date <= to;          // through the end date
   return (!from || e.entry_date >= from) && (!to || e.entry_date <= to);
 }
 
-// True when at least one entry falls inside the selected From..To range
+// True if any entry falls inside the selected dates
 function hasPeriodActivity() {
   return state.entries.some(e => inRange(e, 'period'));
 }
 
-// Net debit-minus-credit for one account, across all entries and adjustments
+// Debits minus credits for one account (regular and adjusting entries), limited by mode
 function netDrCr(accountId, mode = 'period') {
   let net = 0;
   for (const e of state.entries) {
@@ -569,13 +551,14 @@ function netDrCr(accountId, mode = 'period') {
   return net;
 }
 
-// Decide what an account IS for the statements. Names win over the saved type,
-// so a wrongly typed account cannot distort net income or equity.
+// Works out how an account is treated in the statements. A few names
+// (accumulated depreciation, withdrawal/drawing) are caught even if the contra
+// box wasn't ticked, so they can't throw off net income or equity.
 function roleOf(acct) {
   const n = acct.name;
-  // Contra-assets: ticked "Contra account" on an Asset, or named Accumulated Depreciation
+  // Contra-asset: an Asset marked contra, or named Accumulated Depreciation
   if (/accumulated\s+depreciation/i.test(n) || (acct.type === 'Asset' && isContra(acct))) return 'contra-asset';
-  // Drawings: only Equity accounts (ticked Contra, or named withdrawal/drawing)
+  // Drawings: Equity accounts marked contra, or named withdrawal/drawing
   if (acct.type === 'Equity' && (isContra(acct) || /withdraw|drawing/i.test(n))) return 'drawings';
   if (acct.type === 'Revenue') return 'revenue';
   if (acct.type === 'Expense') return 'expense';
@@ -594,7 +577,7 @@ function cfCategory(a) {
   return 'operating';
 }
 
-// First and last entry dates, so headings follow your records (e.g. Dec 1 to Dec 31, 2024)
+// Statement heading dates: the chosen period, else first and last entry dates
 function entryRange() {
   const dates = state.entries.filter(e => inRange(e, 'period')).map(e => e.entry_date).sort();
   return {
@@ -609,7 +592,7 @@ function periodCaption(from, to) {
   return (sameMonth ? 'For the Month Ended ' : 'For the Period Ended ') + longDate(to);
 }
 
-// Label follows the result: "Net Income" when positive, "Net Loss" when negative
+// "Net Income" or "Net Loss" depending on the sign
 const netLabel = n => (n < 0 ? 'Net Loss' : 'Net Income');
 function computeIncome(mode = 'period') {
   const revenues = [];
@@ -617,8 +600,8 @@ function computeIncome(mode = 'period') {
   for (const acct of state.accounts) {
     const role = roleOf(acct);
     const net = netDrCr(acct.id, mode);
-    if (role === 'revenue' && net) revenues.push({ acct, bal: -net });  // credits increase revenue
-    if (role === 'expense' && net) expenses.push({ acct, bal: net });   // debits increase expenses
+    if (role === 'revenue' && net) revenues.push({ acct, bal: -net });  // revenue grows with credits
+    if (role === 'expense' && net) expenses.push({ acct, bal: net });   // expenses grow with debits
   }
   const totalRev = revenues.reduce((s, r) => s + r.bal, 0);
   const totalExp = expenses.reduce((s, r) => s + r.bal, 0);
@@ -699,7 +682,7 @@ function renderEquity() {
   for (const acct of state.accounts) {
     const role = roleOf(acct);
     if (role === 'capital') {
-      const before = -netDrCr(acct.id, 'before');   // capital from earlier periods
+      const before = -netDrCr(acct.id, 'before');   // capital put in before this period
       const during = -netDrCr(acct.id, 'period');
       beginning += before;
       if (/beginning|opening/i.test(acct.name)) beginning += during;
@@ -710,7 +693,7 @@ function renderEquity() {
       priorWithdrawal += netDrCr(acct.id, 'before');
     }
   }
-  // Earlier periods' profit and withdrawals roll into beginning capital
+  // Profit and withdrawals from earlier periods carry into beginning capital
   beginning += computeIncome('before').net - priorWithdrawal;
 
   const { net } = computeIncome();
@@ -767,18 +750,18 @@ function renderPosition() {
 
   const assets = [];
   const liabilities = [];
-  let investment = 0;   // credit balances of capital accounts
-  let withdrawal = 0;   // debit balances of drawings accounts
+  let investment = 0;   // capital accounts (credit balance)
+  let withdrawal = 0;   // drawings accounts (debit balance)
 
   for (const acct of state.accounts) {
     const role = roleOf(acct);
-    const net = netDrCr(acct.id, 'upto');        // inside the for loop
+    const net = netDrCr(acct.id, 'upto');        // balance up to the end date
     if (!net) continue;
 
     if (role === 'contra-asset' || (role === 'other' && acct.type === 'Asset')) {
-      assets.push({ acct, bal: net });            // debits increase assets (contra shows negative)
+      assets.push({ acct, bal: net });            // assets grow with debits; contra assets come out negative
     } else if (role === 'other' && acct.type === 'Liability') {
-      liabilities.push({ acct, bal: -net });      // credits increase liabilities
+      liabilities.push({ acct, bal: -net });      // liabilities grow with credits
     } else if (role === 'capital') {
       investment += -net;
     } else if (role === 'drawings') {
@@ -801,7 +784,7 @@ function renderPosition() {
     ? '<span class="badge ok">✓ Balanced</span>'
     : `<span class="badge bad">✗ Off by ₱${money(Math.abs(diff))}</span>`;
 
-  // The last item in a group gets a single underline before the total
+  // last row in a group gets the single underline above the total
   const itemRows = list => list.map((r, i) => `
     <tr>
       <td class="nested">${esc(r.acct.name)}</td>
@@ -859,7 +842,7 @@ function renderCashFlow() {
     if (!lines.some(l => { const a = byId.get(l.account_id); return a && isCash(a); })) continue;
     touched = true;
 
-    // Non-cash lines: credit = cash came in, debit = cash went out
+    // Look at the non-cash lines: a credit means cash came in, a debit means cash went out
     const eff = [];
     let pos = 0, neg = 0;
     for (const l of lines) {
@@ -871,17 +854,17 @@ function renderCashFlow() {
       if (c > 0) pos += c; else neg += -c;
     }
 
-    // Remove the part with no cash (e.g. equipment bought with a loan)
+    // Strip out the non-cash part (e.g. equipment bought with a loan)
     const offset = Math.min(pos, neg);
     for (const e of eff) {
       if (e.c > 0) e.c = pos ? Math.round(e.c * (pos - offset) / pos) : 0;
       else         e.c = neg ? -Math.round(-e.c * (neg - offset) / neg) : 0;
     }
-    const drift = (pos - neg) - eff.reduce((s, e) => s + e.c, 0);   // fix rounding
+    const drift = (pos - neg) - eff.reduce((s, e) => s + e.c, 0);   // absorb rounding
     const first = eff.find(e => e.c);
     if (first) first.c += drift;
 
-    // Classify using the account's cash flow category
+    // Sort each line into operating, investing or financing
     for (const { acct, c } of eff) {
       if (!c) continue;
       const cat = cfCategory(acct), role = roleOf(acct), n = acct.name;
@@ -970,15 +953,13 @@ function renderCashFlow() {
     </div>`;
 }
 
-/* =====================================================
-   DASHBOARD
-   ===================================================== */
+/* ---------- Dashboard ---------- */
 function renderDashboard() {
   const peso = c => (c < 0 ? '-' : '') + '₱' + money(Math.abs(c));
   const byId = new Map(state.accounts.map(a => [a.id, a]));
 
-  /* ---- A. Financial summary cards ---- */
-  // Same cash-account rule used in the cash flow statement
+  /* A. Summary cards */
+  // same cash-account rule as the cash flow statement
   const isCash = a => cfCategory(a) === 'cash';
   const cash = hasPeriodActivity()
     ? state.accounts.filter(isCash).reduce((s, a) => s + netDrCr(a.id, 'upto'), 0)
@@ -997,7 +978,7 @@ function renderDashboard() {
       <strong class="${c < 0 ? 'loss' : ''}">${peso(c)}</strong>
     </div>`).join('');
 
-  /* ---- B. Revenue vs. Expenses by month ---- */
+  /* B. Revenue vs. expenses pie */
   const pie = $('#dash-chart');
   const rev = Math.max(0, totalRev);
   const exp = Math.max(0, totalExp);
@@ -1018,7 +999,7 @@ function renderDashboard() {
   </div>`;
   }
 
-  /* ---- C. Accounting overview ---- */
+  /* C. Overview counts */
   const nReg = state.entries.filter(e => e.kind === 'regular' && inRange(e)).length;
   const nAdj = state.entries.filter(e => e.kind === 'adjusting' && inRange(e)).length;
   $('#dash-overview').innerHTML = [
@@ -1028,8 +1009,8 @@ function renderDashboard() {
   ].map(([label, n]) => `
     <div class="dash-ov"><span>${label}</span><strong>${n}</strong></div>`).join('');
 
-  /* ---- D. Recent transactions (latest 3 entries, journal and adjustments) ---- */
-  // state.entries is already sorted by entry date, then by time created
+  /* D. Recent transactions (latest 3, journal and adjusting) */
+  // entries come back sorted by date, then creation time
   const recent = state.entries.filter(e => inRange(e)).slice(-3).reverse();
   if (!recent.length) {
     $('#dash-recent').innerHTML = '<div class="empty">No transactions recorded yet.</div>';
@@ -1038,7 +1019,7 @@ function renderDashboard() {
       <table>
         <thead><tr><th>Date</th><th>Type</th><th>Description</th><th class="num">Amount</th></tr></thead>
         <tbody>${recent.map(e => {
-          // Total of the debit side only; the credit side is the same amount
+          // debit side only; the credit side is the same number
           const total = e.journal_lines.reduce((s, l) => s + toCents(l.debit), 0);
           const date = new Date(e.entry_date + 'T00:00:00')
             .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -1053,7 +1034,7 @@ function renderDashboard() {
       </table>`;
   }
 
-  /* ---- E. Trial balance status (adjusted columns) ---- */
+  /* E. Trial balance status (adjusted columns) */
   const tb = computeTrial();
   const dr = tb.reduce((s, r) => s + r.a.dr, 0);
   const cr = tb.reduce((s, r) => s + r.a.cr, 0);
@@ -1068,9 +1049,7 @@ function renderDashboard() {
     <div class="dash-tb-row"><span>Total Credits</span><strong>${peso(cr)}</strong></div>`;
 }
 
-/* =====================================================
-   10. START
-   ===================================================== */
+/* ---------- 10. Start-up ---------- */
 function applyPeriod() {
   const from = $('#period-from').value, to = $('#period-to').value;
   if (from && to && from > to) return toast('"From" cannot be later than "To".', true);

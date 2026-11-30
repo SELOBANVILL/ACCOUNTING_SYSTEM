@@ -146,7 +146,7 @@ h3 { margin: 28px 0 12px; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-left: -30px;                /* <-- add: pulls the line left */
+  margin-left: -30px;                /* pulls the panel left */
   padding: 48px 40px 48px 114px;  
   background: linear-gradient(160deg, #e03d3d 0%, #a51a1a 42%, #7d0e0e 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 23% 100%);
@@ -259,7 +259,7 @@ h3 { margin: 28px 0 12px; }
 /* ---------- Layout ---------- */
 .content { max-width: none; margin: 0; padding: 28px 20px 60px; width: 100%; min-width: 0; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
-/* ---------- Gradient Cards ---------- */
+/* ---------- Gradient cards ---------- */
 .card {
   background: linear-gradient(
     135deg,
@@ -276,38 +276,38 @@ h3 { margin: 28px 0 12px; }
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-/* Text colors inside gradient cards */
+/* Light text on the gradient cards */
 .card .muted,
 .card label,
 .card th {
   color: #e0d0d4;
 }
 
-/* Table borders */
+/* Table row borders */
 .card td {
   border-bottom-color: rgba(255,255,255,0.15);
 }
 
-/* Table hover */
+/* Row hover */
 .card tbody tr:hover {
   background: rgba(255,255,255,0.08);
 }
 
-/* Keep input fields readable */
+/* White inputs so they stay readable */
 .card input,
 .card select {
   background: #ffffff;
   color: #1d1d1f;
 }
 
-/* Keep financial statements white and readable */
+/* Statements stay white, like paper */
 .statement-wrap .statement {
   background: #ffffff;
   color: #111111;
   padding: 28px 36px;
   border-radius: 8px;
   max-width: 920px;      /* keeps names and amounts close together */
-  margin: 0 auto;        /* centers the white sheet inside the red card */
+  margin: 0 auto;        /* centers the white sheet in its card */
 }
 
 .card.scroll { overflow-x: auto; }
@@ -471,7 +471,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   display: flex;
   flex-direction: column;
   gap: 14px;
-  height: calc(100vh - 88px);   /* fits the screen: content padding is 28px top + 60px bottom */
+  height: calc(100vh - 88px);   /* fits the screen: 28px top + 60px bottom padding */
   min-height: 580px;
 }
 .dash .card { margin: 0; padding: 16px 18px; }
@@ -516,12 +516,12 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 .dash-pie-legend { display: flex; flex-direction: column; gap: 14px; }
 .dash-pie-legend > div { display: grid; grid-template-columns: 12px auto; column-gap: 8px; align-items: center; }
 .dash-pie-legend i { width: 12px; height: 12px; border-radius: 3px; grid-row: span 2; }
-/* Revenue - Green */
+/* Revenue swatch (yellow) */
 .dash-pie-legend .l-rev {
   background: #ffee00;
 }
 
-/* Expenses - Bright Red */
+/* Expenses swatch (black) */
 .dash-pie-legend .l-exp {
   background: #000000;
 }
@@ -554,7 +554,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 .dash-tb-row:last-child { border-bottom: 0; }
 .dash-tb-row span { color: var(--gray); font-weight: 600; font-size: 13px; }
 
-/* smaller screens */
+/* tablets and phones */
 @media (max-width: 900px) {
   .dash { height: auto; min-height: 0; }
   .dash-cards { grid-template-columns: repeat(2, 1fr); }
@@ -566,14 +566,14 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .dash-cards { grid-template-columns: 1fr; }
 }
 
-/* ---------- Dashboard: use the full screen width (desktop only) ---------- */
+/* ---------- Dashboard: fill the screen (desktop only) ---------- */
 @media (min-width: 901px) {
 
   .dash { gap: 18px; }
   .dash-cards, .dash-mid, .dash-bottom { gap: 18px; }
   .dash-mid, .dash-bottom { grid-template-columns: 1.7fr 1fr; }
 
-  /* bigger, roomier summary cards */
+  /* larger summary cards */
   .dash-stat { padding: 20px 24px; gap: 8px; }
   .dash-stat span { font-size: 13px; }
   .dash-stat strong { font-size: 30px; }
@@ -581,14 +581,14 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .dash .card { padding: 20px 24px; }
   .dash h3 { font-size: 17px; margin-bottom: 14px; }
 
-  /* chart: larger pie and legend */
+  /* larger pie and legend */
   .dash-chart { gap: 56px; }
   .dash-pie-legend { gap: 22px; }
   .dash-pie-legend span { font-size: 13px; }
   .dash-pie-legend strong { font-size: 22px; }
   .dash-pie-legend em { font-size: 13px; }
 
-  /* overview and trial balance: spread rows evenly to fill the card */
+  /* overview and trial balance: spread rows to fill the card */
   #dash-overview, #dash-trial {
     flex: 1;
     min-height: 0;
@@ -602,27 +602,25 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .dash-tb-badge { margin-bottom: 12px; }
   .dash-tb-badge .badge { font-size: 14px; padding: 7px 14px; }
 
-  /* recent transactions: roomier rows */
+  /* recent transactions: taller rows */
   #dash-recent { flex: 1; min-height: 0; }
   .dash table th { font-size: 12px; padding: 10px 14px; }
   .dash table td { font-size: 15px; padding: 14px; }
 }
 
-/* ---------- All tabs: use the full screen width (desktop only) ---------- */
+/* ---------- All tabs: full width (desktop only) ---------- */
 @media (min-width: 901px) {
   .content { padding-left: 32px; padding-right: 32px; }
 }
 
-/* ==========================================
-   ACCUBALANCE - DASHBOARD TEXT VISIBILITY
-   ========================================== */
+/* ---------- Dashboard text colors ---------- */
 
-/* Default dashboard text */
+/* base dashboard text */
 .dash {
   color: #FFFFFF;
 }
 
-/* Dashboard headings */
+/* headings */
 .dash h2,
 .dash h3,
 .dash h4 {
@@ -630,20 +628,20 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   font-weight: 700;
 }
 
-/* Summary card labels */
+/* summary card labels */
 .dash-stat span {
   color: #FFFFFF !important;
   font-size: 13px;
   font-weight: 700;
 }
 
-/* Summary card amounts */
+/* summary card amounts */
 .dash-stat strong {
   color: #FFFFFF !important;
   font-weight: 800;
 }
 
-/* Chart legend labels */
+/* legend labels */
 .dash-pie-legend span {
   color: #F5E9EC !important;
   font-weight: 700;
@@ -658,7 +656,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   color: #E8D5DA !important;
 }
 
-/* Accounting overview */
+/* overview */
 .dash-ov span {
   color: #F5E9EC !important;
   font-weight: 600;
@@ -669,7 +667,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   font-weight: 800;
 }
 
-/* Recent transactions table */
+/* recent transactions table */
 .dash table th {
   color: #FFFFFF !important;
   font-weight: 700;
@@ -683,7 +681,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   color: #E8D5DA !important;
 }
 
-/* Trial balance information */
+/* trial balance panel */
 .dash-tb-row span {
   color: #F5E9EC !important;
   font-weight: 600;
@@ -694,20 +692,20 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   font-weight: 700;
 }
 
-/* General dashboard descriptions */
+/* descriptions */
 .dash .muted,
 .dash p,
 .dash .empty {
   color: #F1E5E8 !important;
 }
 
-/* Dashboard card borders */
+/* card borders */
 .dash-ov,
 .dash-tb-row {
   border-bottom-color: rgba(255,255,255,0.2);
 }
 
-/* ---------- Dark General Page Background ---------- */
+/* ---------- Dark page background ---------- */
 
 .content {
   background: #242424;
@@ -723,28 +721,26 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   color: #c5c5c5;
 }
 
-/* Empty messages inside gradient cards */
+/* empty-state text on gradient cards */
 .card .empty {
   color: #f1e5e8;
 }
 
-/* Keep default badges readable */
+/* default badges stay readable */
 .badge {
   color: #444444;
 }
 
-/* ==========================================
-   ACCUBALANCE - GRADIENT GOLD CORNER ACCENT
-   ========================================== */
+/* ---------- Gold corner shine on cards ---------- */
 
-/* Card base */
+/* card base */
 .card {
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Gold shine on the top-right corner */
+/* shine in the top-right corner */
 .card::after {
   content: "";
   position: absolute;
@@ -774,16 +770,14 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   border-top-right-radius: inherit;
 }
 
-/* Remove the full gold stripe on summary cards */
+/* no full gold stripe on summary cards */
 .dash-stat {
   border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-/* ==========================================
-   ACCUBALANCE - NEON GOLD CARD LIGHTING
-   ========================================== */
+/* ---------- Gold glow on cards ---------- */
 
-/* Gold neon lighting around every card */
+/* glow around every card */
 .card {
   border: 1px solid rgba(255, 215, 0, 0.55) !important;
 
@@ -797,7 +791,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Brighter gold lighting when hovering */
+/* brighter glow on hover */
 .card:hover {
   border-color: #FFD700 !important;
 
@@ -809,14 +803,12 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
     0 5px 18px rgba(0, 0, 0, 0.4);
 }
 
-/* Keep the dashboard summary accents gold */
+/* summary card accents stay gold */
 .dash-stat {
   border-top: 2px solid #FFD700 !important;
 }
 
-/* ==========================================
-   ACCUBALANCE - TRIAL BALANCE TOTAL ROW
-   ========================================== */
+/* ---------- Trial balance total row ---------- */
 
 #tb-table tfoot td {
   background: linear-gradient(
@@ -829,7 +821,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   color: #FFFFFF !important;
   font-weight: 800 !important;
 
-  /* Gold double line above and below totals */
+  /* gold double line above and below totals */
   border-top: none !important;
   border-bottom: 6px double #FFD700 !important;
 
@@ -846,9 +838,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   background: transparent !important;
 }
 
-/* ==========================================
-   MOBILE FIT (no sideways scrolling)
-   ========================================== */
+/* ---------- Mobile: fit the screen, no sideways scroll ---------- */
 @media (max-width: 900px) {
 
   html, body { overflow-x: hidden; }
@@ -857,30 +847,30 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 
   .sidebar { height: 100vh; height: 100dvh; overflow-y: auto; }
 
-  /* Cards fit the screen, no sideways scroll */
+  /* cards fit the screen width */
   .card, .card.scroll { overflow-x: visible; padding: 14px; }
   .card::after { width: 100%; }
 
-  /* Inputs: no iPhone zoom */
+  /* 16px inputs stop iPhone zoom-in */
   input, select { font-size: 16px; }
 
-  /* Forms stack full width */
+  /* forms stack full width */
   .row { gap: 12px; }
   .row > label, .row > .btn { flex: 1 1 100%; min-width: 0; }
   .grow { min-width: 0; }
   label.check { padding-bottom: 0; }
   .btn { padding: 12px 18px; }
 
-  /* ---------- Chart of Accounts table ---------- */
+  /* ---------- Chart of accounts table ---------- */
   #view-accounts table { table-layout: auto; }
   #view-accounts th, #view-accounts td { padding: 8px 4px; font-size: 12px; }
   #view-accounts th { letter-spacing: 0; }
   #view-accounts .pill { font-size: 11px; padding: 2px 8px; }
   #view-accounts .btn.danger { padding: 5px 8px; font-size: 12px; }
 
-  /* ---------- Journal / Adjustment ENTRY FORM ----------
-     Each line becomes a small block:
-     Account on top, Debit and Credit side by side, then the ✕ button */
+  /* ---------- Journal / adjustment entry form ----------
+     Each line turns into a small block:
+     account on top, debit and credit side by side, ✕ below */
   table.lines, table.lines tbody, table.lines tfoot {
     display: block; width: 100%; min-width: 0;
   }
@@ -920,7 +910,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 
   .entry-head { flex-direction: column; align-items: flex-start; }
 
-  /* ---------- Recorded entries (Account / Debit / Credit) ---------- */
+  /* ---------- Recorded entries ---------- */
   .card > table:not(.lines) { table-layout: fixed; width: 100%; min-width: 0; }
   .card > table:not(.lines) th,
   .card > table:not(.lines) td {
@@ -931,7 +921,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .card > table:not(.lines) th.num { width: 92px !important; }
   .card > table:not(.lines) td.indent { padding-left: 16px; }
 
-  /* ---------- Trial Balance: each account becomes a small block ---------- */
+  /* ---------- Trial balance: one small block per account ---------- */
   #tb-table, #tb-table tbody, #tb-table tfoot { display: block; width: 100%; min-width: 0; }
   #tb-table thead { display: none; }
 
@@ -955,7 +945,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
     font-weight: 700;
     font-size: 14px;
   }
-  #tb-table td:empty { display: none; }       /* hide blank cells */
+  #tb-table td:empty { display: none; }       /* hide empty cells */
   #tb-table td:not(:first-child)::before {
     font-size: 11px;
     color: #e0d0d4;
@@ -969,7 +959,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   #tb-table td:nth-child(6)::before { content: "Final Dr"; }
   #tb-table td:nth-child(7)::before { content: "Final Cr"; }
 
-  /* Total row */
+  /* total row */
   #tb-table tfoot tr {
     background: linear-gradient(135deg, #7A0F26, #3A0A17, #111111);
     border-bottom: 4px double #FFD700;
@@ -985,7 +975,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   }
   #tb-table tfoot td:first-child { font-size: 15px; }
 
-  /* ---------- Financial statements (fit the screen) ---------- */
+  /* ---------- Financial statements ---------- */
   .statement-wrap { padding: 10px; }
   .statement-wrap .statement { padding: 10px; min-width: 0; }
   .stmt-header { margin-bottom: 14px; }
@@ -995,7 +985,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .stmt-table { table-layout: auto; width: 100%; }
   .stmt-table td { font-size: 12px; padding: 4px 3px; }
   .stmt-table .amt {
-    width: 1%;              /* shrink to fit the number */
+    width: 1%;              /* shrink to the number */
     white-space: nowrap;
     min-width: 0;
   }
@@ -1009,7 +999,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .dash table th, .dash table td { padding: 8px 4px; font-size: 12px; }
   .dash table th:nth-child(1) { width: 78px; }
   .dash table th:nth-child(2),
-  .dash table td:nth-child(2) { display: none; }   /* hide the Type column on phones */
+  .dash table td:nth-child(2) { display: none; }   /* drop the Type column on phones */
   .dash table th:nth-child(4) { width: 92px; }
   .dash-desc { max-width: none; }
 
@@ -1018,7 +1008,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 
 @media (max-width: 520px) {
 
-  /* Login screen */
+  /* login screen */
   .auth-screen { padding: 16px 10px; }
   .login-shell { padding: 6px; border-radius: 22px; }
   .login-box { border-radius: 18px; }
@@ -1034,9 +1024,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .dash-cards { grid-template-columns: 1fr; }
 }
 
-/* ==========================================
-   SHOW / HIDE PASSWORD BUTTON
-   ========================================== */
+/* ---------- Show / hide password button ---------- */
 .icon-toggle {
   background: none;
   border: 0;
@@ -1056,11 +1044,9 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 .icon-toggle.showing .icon-open { display: block; }
 .icon-toggle.showing .icon-locked { display: none; }
 
-/* ==========================================
-   LOGIN RIGHT PANEL: TEXT TRACES THE DIAGONAL
-   ========================================== */
+/* ---------- Login right panel: text follows the diagonal edge ---------- */
 .login-right .ln { display: block; }
-.login-right .rule { display: none; }   /* dividers only on desktop */
+.login-right .rule { display: none; }   /* dividers show on desktop only */
 .login-right .press {
   font-size: 12px;
   letter-spacing: .05em;
@@ -1071,12 +1057,12 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
 @media (min-width: 901px) {
 
   .login-right {
-    --slant: 22%;   /* must match the % in your clip-path */
-    --gap: 30px;    /* distance between the diagonal and the text */
+    --slant: 22%;   /* keep close to the clip-path % */
+    --gap: 30px;    /* space between the diagonal and the text */
     padding: 0;
   }
 
-  /* Let each line be positioned on its own */
+  /* each line is placed on its own */
   .login-right .brand-tagline,
   .login-right .brand-prompt { display: contents; }
 
@@ -1090,7 +1076,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
     left: calc(var(--slant) * var(--f) + var(--gap));
   }
 
-  /* --f = how far down the panel the line sits (0 = top, 1 = bottom) */
+  /* --f = how far down the panel a line sits (0 top, 1 bottom) */
   .login-right .welcome-small { --f: 0.17; }
   .login-right .brand-title   { --f: 0.22; }
   .login-right .t1            { --f: 0.36; }
@@ -1101,7 +1087,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   .login-right .r2            { --f: 0.71; }
   .login-right .press         { --f: 0.75; }
 
-  /* Divider lines */
+  /* divider lines */
   .login-right .rule {
     display: block;
     width: 220px;
@@ -1110,7 +1096,7 @@ table.lines tfoot td { font-weight: 700; border-top: 2px solid var(--black); bor
   }
 }
 
-/* Reporting period filter */
+/* Reporting period filter (sidebar) */
 .sidebar { overflow-y: auto; }
 .period {
   display: flex; flex-direction: column; gap: 8px;

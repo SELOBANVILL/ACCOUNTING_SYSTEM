@@ -11,7 +11,7 @@
 </head>
 <body>
 
-  <!-- ============ LOGIN SCREEN ============ -->
+  <!-- Login -->
   <section id="auth-screen" class="auth-screen">
     <div class="login-shell">
       <form id="auth-form" class="login-box">
@@ -30,11 +30,11 @@
           <div class="underline-field">
             <input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="Password">
             <button type="button" id="toggle-password" class="field-icon icon-toggle" aria-label="Show password" aria-pressed="false">
-              <!-- closed lock: password hidden -->
+              <!-- locked icon: password hidden -->
               <svg class="icon-locked" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
               </svg>
-              <!-- open lock: password visible -->
+              <!-- unlocked icon: password visible -->
               <svg class="icon-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/>
               </svg>
@@ -69,7 +69,7 @@
     </div>
   </section>
 
-  <!-- ============ MAIN APP ============ -->
+  <!-- Main app -->
   <div id="app" class="hidden app-shell">
     <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open menu">☰</button>
     <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
@@ -109,7 +109,7 @@
     </aside>
 
     <main class="content">
-      <!-- 0. DASHBOARD -->
+      <!-- Dashboard -->
       <section id="view-dashboard" class="view dash">
         <div class="page-head">
           <div>
@@ -118,10 +118,10 @@
           </div>
         </div>
 
-      <!-- A. Financial summary -->
+      <!-- A. Summary cards -->
       <div id="dash-cards" class="dash-cards"></div>
 
-      <!-- B + C. Chart and overview -->
+      <!-- B + C. Pie chart and overview -->
         <div class="dash-mid">
           <div class="card dash-panel">
             <h3>Revenue vs. Expenses</h3>
@@ -133,7 +133,7 @@
           </div>
         </div>
 
-      <!-- D + E. Recent transactions and trial balance -->
+      <!-- D + E. Recent transactions and trial balance status -->
         <div class="dash-bottom">
           <div class="card dash-panel">
             <h3>Recent Transactions</h3>
@@ -146,7 +146,7 @@
         </div>
       </section>
 
-      <!-- 1. CHART OF ACCOUNTS -->
+      <!-- Chart of accounts -->
       <section id="view-accounts" class="view hidden">
         <div class="page-head">
           <div>
@@ -186,7 +186,7 @@
         </div>
       </section>
 
-      <!-- 2. BUSINESS TRANSACTIONS -->
+      <!-- Business transactions -->
       <section id="view-journal" class="view hidden">
         <div class="page-head">
           <div>
@@ -199,7 +199,7 @@
         <div id="journal-list"></div>
       </section>
 
-      <!-- 3. ADJUSTMENTS -->
+      <!-- Adjustments -->
       <section id="view-adjust" class="view hidden">
         <div class="page-head">
           <div>
@@ -212,7 +212,7 @@
         <div id="adjust-list"></div>
       </section>
 
-      <!-- 4. TRIAL BALANCE -->
+      <!-- Trial balance -->
       <section id="view-trial" class="view hidden">
         <div class="page-head">
           <div>
@@ -226,7 +226,7 @@
         </div>
       </section>
 
-      <!-- 5. STATEMENT OF INCOME -->
+      <!-- Statement of income -->
       <section id="view-income" class="view hidden">
         <div class="page-head">
           <div>
@@ -237,7 +237,7 @@
         <div id="income-report" class="card statement-wrap"></div>
       </section>
 
-      <!-- 6. OWNER'S EQUITY -->
+      <!-- Owner's equity -->
       <section id="view-equity" class="view hidden">
         <div class="page-head">
           <div>
@@ -248,7 +248,7 @@
         <div id="equity-report" class="card statement-wrap"></div>
       </section>
 
-      <!-- 7. STATEMENT OF FINANCIAL POSITION -->
+      <!-- Financial position -->
       <section id="view-position" class="view hidden">
         <div class="page-head">
           <div>
@@ -259,7 +259,7 @@
         <div id="position-report" class="card statement-wrap"></div>
       </section>
 
-            <!-- 8. STATEMENT OF CASH FLOWS -->
+            <!-- Cash flows -->
       <section id="view-cashflow" class="view hidden">
         <div class="page-head">
           <div>
